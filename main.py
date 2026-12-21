@@ -16,6 +16,8 @@ def main():
     source = os.path.join(here, "entry.png")
     with open(source, "rb") as handle:
         head = handle.read(24)
+    if len(head) < 24:
+        raise SystemExit("entry.png is truncated: no full PNG header")
     if head[:8] != b"\x89PNG\r\n\x1a\n":
         raise SystemExit("entry.png is not a PNG")
     width, height = struct.unpack(">II", head[16:24])
